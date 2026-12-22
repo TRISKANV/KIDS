@@ -2,26 +2,52 @@ import {Player} from "../player/player.js";
 import {createCrowd} from "../characters/crowd.js";
 import {applyAction} from "../interactions/actions.js";
 import {chooseEnding} from "../endings/endings.js";
+import {getScene,drawScene} from "../scenes/scenes.js";
+import {updateAmbientEvent,drawAmbientEvent} from "../events/ambient-events.js";
 export class Game{
  constructor(canvas,ui){this.canvas=canvas;this.ctx=canvas.getContext("2d");this.ui=ui;this.input={x:0,y:0};this.resize=()=>{const d=Math.min(devicePixelRatio||1,2);this.w=innerWidth;this.h=innerHeight;canvas.width=this.w*d;canvas.height=this.h*d;this.ctx.setTransform(d,0,0,d,0,0)};addEventListener("resize",this.resize);this.resize();this.reset()}
- reset(){this.player=new Player();this.people=createCrowd(this.w,this.h);this.history=[];this.elapsed=0;this.last=0;this.running=false}
+ reset(){this.player=new Player();this.people=createCrowd(this.w,this.h);this.history=[];this.elapsed=0;this.sceneIndex=0;this.sceneElapsed=0;this.ambientEvent=null;this.transitionTime=0;this.running=false;this.finished=false;this.updateSceneUI()}
  start(){this.running=true;this.last=0;requestAnimationFrame(t=>this.loop(t))}
  setInput(x,y){this.input={x,y}}
- loop(t){if(!this.running)return;const dt=Math.min((t-this.last)/1000||0,.04);this.last=t;this.update(dt);this.draw();requestAnimationFrame(n=>this.loop(n))}
+ loop(t){if(!this.running)return;const dt=Math.min((t-this.last)/1000||0,.04);this.last=t;this.update(dt);this.draw();if(this.running)requestAnimationFrame(n=>this.loop(n))}
  nearest(){return this.people.filter(p=>!p.gone).sort((a,b)=>Math.hypot(a.x-this.player.x,a.y-this.player.y)-Math.hypot(b.x-this.player.x,b.y-this.player.y))[0]||null}
  update(dt){
-  this.elapsed+=dt;this.player.update(this.input,dt,this.w,this.h);
-  // Every character makes decisions from the same frame snapshot, avoiding update-order bias.
+  this.elapsed+=dt;this.sceneElapsed+=dt;this.player.update(this.input,dt,this.w,this.h);
   const snapshot=this.people.map(p=>({id:p.id,x:p.x,y:p.y,state:p.state,gone:p.gone,relations:{...p.relations}}));
   this.people.forEach(p=>p.think(dt,this.player,snapshot,this.w,this.h));
   this.people.forEach(p=>p.move(dt,this.w,this.h));
+  if(this.ambientEvent){this.ambientEvent.age+=dt;if(this.ambientEvent.age>=this.ambientEvent.duration)this.ambientEvent=null}
+  this.ambientEvent=updateAmbientEvent(getScene(this.sceneIndex).id,this.sceneElapsed,this.people,this.ambientEvent);
+  this.transitionTime=Math.max(0,this.transitionTime-dt);
+  if(this.transitionTime===0)this.ui.transition.classList.add("hidden");
+  this.checkExit();
   const p=this.nearest(),near=p&&Math.hypot(p.x-this.player.x,p.y-this.player.y)<78;
-  this.ui.hint.textContent=near?this.describe(p):"Observá. Acercate a alguien.";
+  this.ui.hint.textContent=near?this.describe(p):this.exitHint();
   this.ui.buttons.forEach(b=>b.disabled=!near);
+  this.ui.eventLine.textContent=this.ambientEvent?this.ambientEvent.label:getScene(this.sceneIndex).subtitle;
  }
  describe(p){return p.state==="afraid"?"Alguien intenta alejarse":p.state==="sad"?"Alguien está aislado":p.state==="connected"?"Alguien busca compañía":p.state==="uneasy"?"Alguien nota tu presencia":"Hay alguien cerca"}
+ exitHint(){const scene=getScene(this.sceneIndex);if(!scene.exit)return "Observá cómo continúa la ciudad.";if(this.sceneElapsed<scene.unlock)return "Observá. Todavía queda algo por ocurrir.";return scene.exit==="right"?"El camino continúa hacia la derecha.":"El camino continúa hacia la izquierda."}
+ checkExit(){
+  const scene=getScene(this.sceneIndex);if(!scene.exit||this.sceneElapsed<scene.unlock)return;
+  if(scene.exit==="right"&&this.player.x>=this.w-27)this.advanceScene();
+  if(scene.exit==="left"&&this.player.x<=27)this.finish();
+ }
+ advanceScene(){
+  if(this.sceneIndex>=2)return;
+  this.sceneIndex++;this.sceneElapsed=0;this.ambientEvent=null;this.transitionTime=2.4;
+  this.player.x=32;this.player.y=this.h*.5;this.input={x:0,y:0};
+  this.people.forEach((p,i)=>{p.x=this.w*.22+Math.random()*this.w*.56;p.y=this.h*.2+Math.random()*this.h*.6;p.vx=0;p.vy=0;p.goal=null;p.stateTime=0});
+  this.history.push({action:"scene_transition",scene:getScene(this.sceneIndex).id,time:Date.now()});
+  this.updateSceneUI();this.ui.transition.classList.remove("hidden");
+  this.ui.transitionText.textContent=getScene(this.sceneIndex).title;
+ }
+ updateSceneUI(){const scene=getScene(this.sceneIndex);this.ui.sceneTitle.textContent=scene.title;this.ui.sceneCount.textContent=`${this.sceneIndex+1} / 3`;this.ui.eventLine.textContent=scene.subtitle}
  act(action){const p=this.nearest();if(!p||Math.hypot(p.x-this.player.x,p.y-this.player.y)>78)return;applyAction(action,p,this.people,this.history,this.player);this.ui.hint.textContent=this.describe(p)}
- draw(){const c=this.ctx;c.clearRect(0,0,this.w,this.h);c.fillStyle="#f4f2ed";c.fillRect(0,0,this.w,this.h);c.strokeStyle="#e7e4dd";c.lineWidth=1;for(let x=30;x<this.w;x+=80){c.beginPath();c.moveTo(x,0);c.lineTo(x,this.h);c.stroke()}for(let y=30;y<this.h;y+=80){c.beginPath();c.moveTo(0,y);c.lineTo(this.w,y);c.stroke()}this.people.forEach(p=>p.draw(c));this.player.draw(c)}
- finish(){if(!this.running)return;this.running=false;this.ui.endingText.textContent=chooseEnding(this.history,this.people);this.ui.ending.classList.remove("hidden")}
+ draw(){
+  const c=this.ctx,scene=getScene(this.sceneIndex);c.clearRect(0,0,this.w,this.h);drawScene(c,this.w,this.h,scene.background);
+  this.people.forEach(p=>p.draw(c));drawAmbientEvent(c,this.ambientEvent,this.w,this.h);this.player.draw(c);
+ }
+ finish(){if(!this.running||this.finished)return;this.running=false;this.finished=true;this.ui.endingText.textContent=chooseEnding(this.history,this.people);this.ui.ending.classList.remove("hidden")}
  restart(){this.ui.ending.classList.add("hidden");this.reset();this.start()}
 }
