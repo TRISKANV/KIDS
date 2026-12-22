@@ -1,7 +1,7 @@
 export const SCENES=[
  {id:"patio",title:"EL PATIO",subtitle:"Un lugar donde todos parecen conocerse.",exit:"right",unlock:28,background:"patio"},
  {id:"pasillo",title:"EL PASILLO",subtitle:"Algunos se quedan atrás. Otros siguen caminando.",exit:"right",unlock:28,background:"corridor"},
- {id:"calle",title:"LA CALLE",subtitle:"La ciudad continúa, incluso cuando nadie la mira.",exit:null,unlock:0,background:"street"}
+ {id:"calle",title:"LA CALLE",subtitle:"La ciudad continúa, incluso cuando nadie la mira.",exit:"left",unlock:28,background:"street"}
 ];
 export function getScene(index){return SCENES[Math.max(0,Math.min(SCENES.length-1,index))]}
 export function drawScene(c,w,h,kind){
