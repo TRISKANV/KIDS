@@ -1,23 +1,20 @@
 # Hoja de ruta KIDS
 
-## Vertical slice 0.4 — IA social
-- [x] Joystick táctil y movimiento del jugador.
-- [x] Personajes secundarios con estados individuales.
-- [x] Memoria temporal de acciones y acontecimientos.
-- [x] Relaciones individuales con afinidad variable.
-- [x] Testigos que reaccionan a acciones cercanas.
-- [x] Conductas autónomas: buscar compañía, acercarse, alejarse y reagruparse.
-- [x] Decisiones calculadas desde una instantánea común para reducir sesgos por orden de actualización.
-- [x] Empujar desplaza al personaje en dirección opuesta al jugador.
-- [x] Cierre que considera recuerdos y estados persistentes.
+## Vertical slice 0.5 — recorrido de tres escenas
+- [x] Patio como espacio inicial de observación.
+- [x] Pasillo como segunda escena conectada.
+- [x] Calle como escenario final.
+- [x] Salidas laterales que conectan las escenas.
+- [x] Acontecimientos ambientales temporizados por escena.
+- [x] Identidad visual diferenciada para patio, pasillo y calle.
+- [x] Transiciones visuales y cierre al alcanzar la salida final.
+- [x] Conservación de estados, recuerdos y relaciones durante el recorrido.
 
-## Próxima etapa: estructura de la experiencia
-- [ ] Diseñar la escena inicial y su lenguaje visual.
-- [ ] Construir transiciones entre escenarios.
-- [ ] Introducir acontecimientos ambientales que alteren al grupo.
-- [ ] Diseñar progresión de 10–20 minutos sin misiones tradicionales.
-- [ ] Crear finales visuales y sonoros variables.
-- [ ] Arte original cuadro a cuadro y sonido.
+## Próxima etapa: profundidad narrativa
+- [ ] Acontecimientos que dependan también de la posición y comportamiento del grupo.
+- [ ] Más variedad de reacciones y movimientos en cada escena.
+- [ ] Desenlaces visuales variables según consecuencias acumuladas.
+- [ ] Diseño sonoro ambiental y silencios.
 - [ ] Pruebas de duración, rendimiento y controles en Android.
 - [ ] Migración a Godot cuando el diseño esté validado.
 
