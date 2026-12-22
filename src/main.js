@@ -1,5 +1,15 @@
 import { Game } from "./core/game.js";
-const game=new Game(document.querySelector("#world"),{hint:document.querySelector("#hint"),buttons:[...document.querySelectorAll("[data-action]")],ending:document.querySelector("#ending"),endingText:document.querySelector("#ending-text")});
+const game=new Game(document.querySelector("#world"),{
+ hint:document.querySelector("#hint"),
+ buttons:[...document.querySelectorAll("[data-action]")],
+ ending:document.querySelector("#ending"),
+ endingText:document.querySelector("#ending-text"),
+ sceneTitle:document.querySelector("#scene-title"),
+ sceneCount:document.querySelector("#scene-count"),
+ eventLine:document.querySelector("#event-line"),
+ transition:document.querySelector("#scene-transition"),
+ transitionText:document.querySelector("#scene-transition-text")
+});
 game.start();
 const pad=document.querySelector("#joystick"),knob=document.querySelector("#stick");let pointer=null;
 function move(e){if(pointer!==e.pointerId)return;const r=pad.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2,len=Math.hypot(dx,dy)||1,s=Math.min(1,36/len),x=dx*s,y=dy*s;knob.style.transform=`translate(${x}px,${y}px)`;game.setInput(x/36,y/36)}
