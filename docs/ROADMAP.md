@@ -1,24 +1,21 @@
-# Hoja de ruta
+# Hoja de ruta KIDS
 
-## Prototipo web
-- [x] Joystick táctil y movimiento.
-- [x] Personajes secundarios con reacciones iniciales.
-- [x] Interacciones contextuales y cierre provisional.
-- [ ] Pruebas en distintos celulares.
+## Vertical slice 0.3
+- [x] Joystick táctil y movimiento con animación procedural.
+- [x] Figuras secundarias con estados individuales.
+- [x] Reacción al acercamiento y movimiento autónomo.
+- [x] Primeras conductas sociales entre personajes.
+- [x] Acciones de ayuda, compartir, ignorar, intimidar y empujar.
+- [x] Cierre según las consecuencias observables.
 
-## Simulación
-- [ ] Memoria y estados individuales.
-- [ ] Reacciones entre personajes.
-- [ ] Comportamientos colectivos y consecuencias persistentes.
+## Próxima etapa: experiencia completa
+- [ ] Escena inicial y tutorial integrado sin texto invasivo.
+- [ ] Transiciones entre escenarios.
+- [ ] Memoria persistente y relaciones individuales.
+- [ ] Eventos emergentes y reacciones grupales complejas.
+- [ ] Finales visuales y sonoros variables.
+- [ ] Arte original cuadro a cuadro y sonido.
+- [ ] Pruebas de duración y rendimiento en Android.
+- [ ] Migración a Godot cuando el diseño esté validado.
 
-## Arte y sonido
-- [ ] Figuras originales dibujadas a mano.
-- [ ] Animación 2D cuadro a cuadro.
-- [ ] Ambientes y sonido.
-
-## Juego final
-- [ ] Escenas y finales variables.
-- [ ] Pruebas con jugadores.
-- [ ] Evaluar migración a Godot/Android.
-
-No habrá puntuación moral ni caminos etiquetados como correctos o incorrectos.
+Principio central: no hay puntos, medallas ni evaluación moral del jugador.
