@@ -10,6 +10,7 @@ export function createCrowd(w,h){
   affinity(other){return this.relations[other.id]||0},
   changeRelation(other,amount){this.relations[other.id]=clamp(this.affinity(other)+amount,-5,5)},
   think(dt,player,snapshot,W,H){
+   if(this.down)return;
    this.stateTime+=dt;this.decision-=dt;
    for(const m of this.memory)m.age+=dt;
    this.memory=this.memory.filter(m=>m.age<55);
@@ -60,11 +61,12 @@ export function createCrowd(w,h){
    }
   },
   move(dt,W,H){
+   if(this.down)return;
    this.x=clamp(this.x+this.vx*dt,15,W-15);this.y=clamp(this.y+this.vy*dt,25,H-25);this.phase+=dt*5;
    const speed=Math.hypot(this.vx,this.vy);if(speed>75){this.vx*=.96;this.vy*=.96}
   },
   draw(c){
-   const bob=Math.sin(this.phase)*1.5;c.save();c.translate(this.x,this.y+bob);
+   c.save();if(this.down){c.translate(this.x,this.y);c.rotate(-.95);c.strokeStyle="#292929";c.lineWidth=4;c.lineCap="round";c.beginPath();c.moveTo(-10,0);c.lineTo(10,0);c.moveTo(-2,0);c.lineTo(-7,7);c.moveTo(3,0);c.lineTo(8,7);c.stroke();c.restore();return;}const bob=Math.sin(this.phase)*1.5;c.translate(this.x,this.y+bob);
    c.strokeStyle="#292929";c.fillStyle=this.state==="afraid"?"#777":"#292929";c.lineWidth=3;c.lineCap="round";
    c.beginPath();c.moveTo(-3,5);c.lineTo(-4,15);c.moveTo(3,5);c.lineTo(4,15);c.stroke();
    c.beginPath();c.ellipse(0,-3,8,11,0,0,Math.PI*2);c.fill();
