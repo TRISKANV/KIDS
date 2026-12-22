@@ -1,0 +1,1 @@
+export function applyAction(action,target,history){if(!["help","ignore","intimidate","push"].includes(action))return;history.push({action,target:target.id});if(action==="help"||action==="ignore")target.state="calm";if(action==="intimidate"||action==="push")target.state="afraid";if(action==="push"){target.x+=(Math.random()-.5)*28;target.y+=(Math.random()-.5)*28}}
