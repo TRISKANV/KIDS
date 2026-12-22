@@ -1,25 +1,27 @@
 # KIDS
 
-Experiencia interactiva experimental para Android, desarrollada inicialmente como prototipo web modular.
+Experiencia interactiva experimental para Android, desarrollada como aplicación web progresiva (PWA).
 
-## Estado: vertical slice 0.5 — recorrido de tres escenas
-KIDS ahora tiene un recorrido jugable por tres espacios conectados: patio, pasillo y calle. Cada espacio tiene una identidad visual, un acontecimiento ambiental temporizado y una salida que conduce al siguiente escenario. El recorrido termina cuando el jugador alcanza la salida final; también puede terminarlo antes con el botón TERMINAR.
+## Estado: actualización 0.8 — misiones y mundo reactivo
+
+La rama `development` incorpora un recorrido de tres escenarios, una estructura inicial de pruebas, objetos recogibles, inventario, reacciones sociales persistentes y una primera interacción de riesgo abstracta. La interfaz está adaptada a pantallas táctiles y puede instalarse desde el navegador compatible.
 
 ## Probar
-Abrir mediante GitHub Pages. En celular, joystick a la izquierda; acciones a la derecha cuando alguien esté cerca. Para avanzar, explorá el escenario y buscá la salida lateral cuando el propio ritmo de la escena permita continuar.
+Abrir GitHub Pages: https://triskanv.github.io/KIDS/ . En Android, usar el menú del navegador y elegir **Añadir a pantalla de inicio**. La primera carga requiere conexión; luego el shell y los módulos principales pueden abrirse sin conexión.
 
-## Sistemas implementados
-- Personajes autónomos con memoria temporal y relaciones.
-- Testigos que reaccionan a acciones cercanas.
-- Tres escenarios conectados con fondos diferenciados.
-- Acontecimientos ambientales que ocurren sin intervención del jugador: una pelota en el patio, una puerta en el pasillo y una sirena distante en la calle.
-- Transiciones visuales y progresión hacia un cierre.
-- Sin puntuación moral, misiones obligatorias ni mensajes que juzguen las decisiones.
+## Sistemas
+- Joystick táctil y acciones contextuales.
+- Personajes autónomos con estados, memoria temporal y relaciones.
+- Testigos que registran y responden a sucesos cercanos.
+- Tres escenarios conectados: patio, pasillo y calle.
+- Sistema de misiones con instrucciones institucionales que pueden ignorarse.
+- Objetos de escenario e inventario.
+- Un objeto de riesgo aparece en la calle; su uso produce una interrupción abstracta, sin representación gráfica explícita, y altera las reacciones del grupo.
+- Cierres narrativos que consideran los acontecimientos.
+- PWA con manifest y caché de recursos esenciales.
 
-## Próximos módulos
-1. Mejorar la puesta en escena y los acontecimientos emergentes.
-2. Dar más identidad y variación a los personajes.
-3. Crear un desenlace visual y sonoro según las relaciones que quedaron.
-4. Pruebas en Android y posterior migración a Godot.
+## Controles
+Joystick a la izquierda. Acciones sociales y botones contextuales a la derecha. Acercate a un objeto para recogerlo. El botón de uso cambia a **DISPARAR** al recoger el objeto correspondiente.
 
-No se utilizan assets del videojuego de referencia.
+## Desarrollo
+El trabajo se realiza en `development`; `main` permanece separada hasta validar la versión. La actualización todavía requiere pruebas reales de navegación, rendimiento y controles en Android. No se presenta como versión final.
