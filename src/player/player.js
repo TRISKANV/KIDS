@@ -1,1 +1,5 @@
-export class Player{constructor(){this.x=innerWidth/2;this.y=innerHeight/2;this.speed=185}update(i,dt,w,h){const l=Math.hypot(i.x,i.y)||1,f=Math.min(1,Math.hypot(i.x,i.y));this.x=Math.max(16,Math.min(w-16,this.x+i.x/l*this.speed*f*dt));this.y=Math.max(16,Math.min(h-16,this.y+i.y/l*this.speed*f*dt))}draw(c){c.fillStyle="#171717";c.beginPath();c.ellipse(this.x,this.y,12,17,0,0,Math.PI*2);c.fill()}}
+export class Player{
+ constructor(){this.x=innerWidth/2;this.y=innerHeight/2;this.speed=190;this.phase=0;this.moving=false}
+ update(i,dt,w,h){const mag=Math.hypot(i.x,i.y),l=mag||1,f=Math.min(1,mag);this.moving=f>.08;this.phase+=dt*(this.moving?10:2);this.x=Math.max(18,Math.min(w-18,this.x+i.x/l*this.speed*f*dt));this.y=Math.max(20,Math.min(h-20,this.y+i.y/l*this.speed*f*dt))}
+ draw(c){const step=this.moving?Math.sin(this.phase)*3:0;c.save();c.translate(this.x,this.y);c.strokeStyle="#171717";c.fillStyle="#171717";c.lineWidth=4;c.lineCap="round";c.beginPath();c.moveTo(-3,5);c.lineTo(-5+step,17);c.moveTo(3,5);c.lineTo(5-step,17);c.stroke();c.beginPath();c.ellipse(0,-2,9,12,0,0,Math.PI*2);c.fill();c.beginPath();c.moveTo(-5,0);c.lineTo(-10,8);c.moveTo(5,0);c.lineTo(10,8);c.stroke();c.restore()}
+}
