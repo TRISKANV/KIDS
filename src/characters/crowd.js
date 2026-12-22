@@ -18,7 +18,7 @@ export function createCrowd(w,h){
    if(pd<62&&this.state!=="afraid"&&this.state!=="angry"&&this.state!=="connected")this.state="uneasy";
    if(pd>125&&this.state==="uneasy"&&this.stateTime>3)this.state="calm";
    const nearby=snapshot.filter(p=>p.id!==this.id&&!p.gone&&Math.hypot(p.x-px,p.y-py)<105);
-   const rememberedThreat=this.memory.some(m=>m.kind==="threat"&&m.age<22);
+   const threatMemory=this.memory.find(m=>m.kind==="threat"&&m.age<22);\n   const rememberedThreat=!!threatMemory;
    const rememberedCare=this.memory.some(m=>m.kind==="care"&&m.age<18);
    if(this.state==="afraid"||rememberedThreat){
     const threat=player;
