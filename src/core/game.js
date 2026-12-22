@@ -6,7 +6,7 @@ import {getScene,drawScene} from "../scenes/scenes.js";
 import {updateAmbientEvent,drawAmbientEvent} from "../events/ambient-events.js";
 export class Game{
  constructor(canvas,ui){this.canvas=canvas;this.ctx=canvas.getContext("2d");this.ui=ui;this.input={x:0,y:0};this.resize=()=>{const d=Math.min(devicePixelRatio||1,2);this.w=innerWidth;this.h=innerHeight;canvas.width=this.w*d;canvas.height=this.h*d;this.ctx.setTransform(d,0,0,d,0,0)};addEventListener("resize",this.resize);this.resize();this.reset()}
- reset(){this.player=new Player();this.people=createCrowd(this.w,this.h);this.history=[];this.elapsed=0;this.sceneIndex=0;this.sceneElapsed=0;this.ambientEvent=null;this.transitionTime=0;this.running=false;this.finished=false;this.updateSceneUI()}
+ reset(){this.player=new Player();this.people=createCrowd(this.w,this.h);this.history=[];this.elapsed=0;this.sceneIndex=0;this.sceneElapsed=0;this.ambientEvent=null;this.ambientPlayed=new Set();this.transitionTime=0;this.running=false;this.finished=false;this.updateSceneUI()}
  start(){this.running=true;this.last=0;requestAnimationFrame(t=>this.loop(t))}
  setInput(x,y){this.input={x,y}}
  loop(t){if(!this.running)return;const dt=Math.min((t-this.last)/1000||0,.04);this.last=t;this.update(dt);this.draw();if(this.running)requestAnimationFrame(n=>this.loop(n))}
@@ -17,7 +17,7 @@ export class Game{
   this.people.forEach(p=>p.think(dt,this.player,snapshot,this.w,this.h));
   this.people.forEach(p=>p.move(dt,this.w,this.h));
   if(this.ambientEvent){this.ambientEvent.age+=dt;if(this.ambientEvent.age>=this.ambientEvent.duration)this.ambientEvent=null}
-  this.ambientEvent=updateAmbientEvent(getScene(this.sceneIndex).id,this.sceneElapsed,this.people,this.ambientEvent);
+  const sceneId=getScene(this.sceneIndex).id;\n  const previousEvent=this.ambientEvent;\n  this.ambientEvent=updateAmbientEvent(sceneId,this.sceneElapsed,this.people,this.ambientEvent,this.ambientPlayed.has(sceneId));\n  if(!previousEvent&&this.ambientEvent)this.ambientPlayed.add(sceneId);
   this.transitionTime=Math.max(0,this.transitionTime-dt);
   if(this.transitionTime===0)this.ui.transition.classList.add("hidden");
   this.checkExit();
