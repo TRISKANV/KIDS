@@ -39,7 +39,7 @@ export class Game{
  advanceScene(){
   if(this.sceneIndex>=2)return;
   this.sceneIndex++;this.sceneElapsed=0;this.ambientEvent=null;this.transitionTime=2.4;
-  this.player.x=32;this.player.y=this.h*.5;this.input={x:0,y:0};
+  this.player.x=this.w*.24;this.player.y=this.h*.5;this.input={x:0,y:0};
   this.people.forEach((p,i)=>{p.x=this.w*.22+Math.random()*this.w*.56;p.y=this.h*.2+Math.random()*this.h*.6;p.vx=0;p.vy=0;p.goal=null;p.stateTime=0});
   this.history.push({action:"scene_transition",scene:getScene(this.sceneIndex).id,time:Date.now()});
   this.updateSceneUI();this.ui.transition.classList.remove("hidden");
