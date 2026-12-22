@@ -17,7 +17,10 @@ export class Game{
   this.people.forEach(p=>p.think(dt,this.player,snapshot,this.w,this.h));
   this.people.forEach(p=>p.move(dt,this.w,this.h));
   if(this.ambientEvent){this.ambientEvent.age+=dt;if(this.ambientEvent.age>=this.ambientEvent.duration)this.ambientEvent=null}
-  const sceneId=getScene(this.sceneIndex).id;\n  const previousEvent=this.ambientEvent;\n  this.ambientEvent=updateAmbientEvent(sceneId,this.sceneElapsed,this.people,this.ambientEvent,this.ambientPlayed.has(sceneId));\n  if(!previousEvent&&this.ambientEvent)this.ambientPlayed.add(sceneId);
+  const sceneId=getScene(this.sceneIndex).id;
+  const previousEvent=this.ambientEvent;
+  this.ambientEvent=updateAmbientEvent(sceneId,this.sceneElapsed,this.people,this.ambientEvent,this.ambientPlayed.has(sceneId));
+  if(!previousEvent&&this.ambientEvent)this.ambientPlayed.add(sceneId);
   this.transitionTime=Math.max(0,this.transitionTime-dt);
   if(this.transitionTime===0)this.ui.transition.classList.add("hidden");
   this.checkExit();
