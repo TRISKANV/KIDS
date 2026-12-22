@@ -29,7 +29,7 @@ export class Game{
   this.ui.hint.textContent=obj?"Hay algo en el suelo. Podés recogerlo.":near?this.describe(p):this.exitHint();
   this.ui.buttons.forEach(b=>b.disabled=!near);
   this.ui.pickup.disabled=!obj;this.ui.pickup.classList.toggle("hidden",!obj);
-  this.ui.fire.disabled=!this.inventory.some(i=>i.type==="weapon");
+  const armed=this.inventory.some(i=>i.type==="weapon");this.ui.fire.disabled=!armed;this.ui.fire.textContent=armed?"DISPARAR":"USAR";if(near)this.missions.trigger("meet");if(this.sceneElapsed>8){this.missions.trigger("wait");this.missions.trigger("observe")}
   this.ui.eventLine.textContent=this.ambientEvent?this.ambientEvent.label:getScene(this.sceneIndex).subtitle;
   this.updateMissionUI();
  }
