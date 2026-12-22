@@ -3,8 +3,8 @@ const schedules={
  pasillo:{at:15,label:"Una puerta se cierra en algún lugar.",kind:"door"},
  calle:{at:18,label:"Una sirena suena a lo lejos.",kind:"siren"}
 };
-export function updateAmbientEvent(sceneId,elapsed,people,active){
- if(active||!schedules[sceneId]||elapsed<schedules[sceneId].at)return active;
+export function updateAmbientEvent(sceneId,elapsed,people,active,alreadyPlayed=false){
+ if(active||alreadyPlayed||!schedules[sceneId]||elapsed<schedules[sceneId].at)return active;
  const event={...schedules[sceneId],age:0,duration:6};
  const candidates=[...people].filter(p=>!p.gone).sort(()=>Math.random()-.5).slice(0,sceneId==="patio"?2:3);
  candidates.forEach((p,i)=>{
