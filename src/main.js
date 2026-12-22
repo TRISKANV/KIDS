@@ -1,14 +1,12 @@
 import { Game } from "./core/game.js";
 const game=new Game(document.querySelector("#world"),{
- hint:document.querySelector("#hint"),
- buttons:[...document.querySelectorAll("[data-action]")],
- ending:document.querySelector("#ending"),
- endingText:document.querySelector("#ending-text"),
- sceneTitle:document.querySelector("#scene-title"),
- sceneCount:document.querySelector("#scene-count"),
- eventLine:document.querySelector("#event-line"),
- transition:document.querySelector("#scene-transition"),
- transitionText:document.querySelector("#scene-transition-text")
+ hint:document.querySelector("#hint"),buttons:[...document.querySelectorAll("[data-action]")],
+ ending:document.querySelector("#ending"),endingText:document.querySelector("#ending-text"),
+ sceneTitle:document.querySelector("#scene-title"),sceneCount:document.querySelector("#scene-count"),
+ eventLine:document.querySelector("#event-line"),transition:document.querySelector("#scene-transition"),
+ transitionText:document.querySelector("#scene-transition-text"),missionTitle:document.querySelector("#mission-title"),
+ missionBrief:document.querySelector("#mission-brief"),missionObjective:document.querySelector("#mission-objective"),
+ inventory:document.querySelector("#inventory"),pickup:document.querySelector("#pickup"),fire:document.querySelector("#fire")
 });
 game.start();
 const pad=document.querySelector("#joystick"),knob=document.querySelector("#stick");let pointer=null;
@@ -17,5 +15,7 @@ pad.addEventListener("pointerdown",e=>{pointer=e.pointerId;pad.setPointerCapture
 function stop(e){if(pointer!==e.pointerId)return;pointer=null;knob.style.transform="translate(0,0)";game.setInput(0,0)}
 pad.addEventListener("pointerup",stop);pad.addEventListener("pointercancel",stop);
 document.querySelectorAll("[data-action]").forEach(b=>b.addEventListener("click",()=>game.act(b.dataset.action)));
+document.querySelector("#pickup").addEventListener("click",()=>game.pickup());
+document.querySelector("#fire").addEventListener("click",()=>game.fire());
 document.querySelector("#finish").addEventListener("click",()=>game.finish());
 document.querySelector("#restart").addEventListener("click",()=>game.restart());
