@@ -1,7 +1,7 @@
 const rand=(a,b)=>a+Math.random()*(b-a);
-export function createCrowd(w,h){return Array.from({length:11},(_,id)=>({id,x:rand(35,Math.max(50,w-35)),y:rand(55,Math.max(70,h-150)),vx:0,vy:0,state:"calm",memory:0,phase:rand(0,6),wander:rand(.4,2),goal:null,update(dt,player,all,W,H){
+export function createCrowd(w,h){return Array.from({length:11},(_,id)=>({id,x:rand(35,Math.max(50,w-35)),y:rand(55,Math.max(70,h-150)),vx:0,vy:0,state:id%5===0?"sad":"calm",memory:0,phase:rand(0,6),wander:rand(.4,2),goal:null,update(dt,player,all,W,H){
  const dx=this.x-player.x,dy=this.y-player.y,d=Math.hypot(dx,dy)||1;
- if(d<66&&this.state!=="afraid"&&this.state!=="angry")this.state="uneasy";
+ if(d<66&&this.state!=="afraid"&&this.state!=="angry"&&this.state!=="connected")this.state="uneasy";
  if(d>115&&this.state==="uneasy")this.state="calm";
  if(this.memory>0)this.memory-=dt;
  if(this.state==="afraid"||this.state==="angry"){this.vx+=(dx/d*95-this.vx)*Math.min(1,dt*3);this.vy+=(dy/d*95-this.vy)*Math.min(1,dt*3)}
