@@ -19,3 +19,4 @@ document.querySelector("#pickup").addEventListener("click",()=>game.pickup());
 document.querySelector("#fire").addEventListener("click",()=>game.fire());
 document.querySelector("#finish").addEventListener("click",()=>game.finish());
 document.querySelector("#restart").addEventListener("click",()=>game.restart());
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
