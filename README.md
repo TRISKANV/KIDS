@@ -1,36 +1,20 @@
 # KIDS
 
-Experiencia interactiva experimental para Android. Se desarrolla primero como prototipo web modular y luego se evaluará su migración a Godot.
+Experiencia interactiva experimental para Android, desarrollada inicialmente como prototipo web modular.
 
-## Concepto
-KIDS explora convivencia, libertad de decisión y consecuencias. No hay puntuaciones morales ni mensajes que juzguen al jugador. Los personajes secundarios tienen autonomía y reaccionan al contexto.
-
-## Estado
-**Prototipo 0.2 — estructura modular inicial.** Incluye movimiento táctil, personajes secundarios, interacciones contextuales y un cierre provisional. No es todavía el juego completo.
+## Estado: vertical slice 0.3
+Incluye movimiento táctil, figuras animadas, comportamientos autónomos sencillos, reacciones al acercamiento, interacciones de cuidado/hostilidad, propagación social básica y un cierre textual basado en el estado final del grupo.
 
 ## Probar
-Abrí `index.html` en un navegador moderno. En celular, usá el joystick izquierdo para moverte y los botones de la derecha para interactuar cuando estés cerca de alguien.
+Abrir mediante un servidor estático o GitHub Pages. En celular, joystick a la izquierda; acciones a la derecha cuando alguien esté cerca. El botón TERMINAR permite cerrar la experiencia en cualquier momento.
 
-## Estructura
-- `src/core`: ciclo principal y estado.
-- `src/player`: control del jugador.
-- `src/characters`: personajes secundarios.
-- `src/interactions`: acciones contextuales.
-- `src/crowd`: comportamiento colectivo.
-- `src/endings`: selección del cierre.
-- `styles`: presentación visual.
-- `assets`: recursos visuales y sonoros.
-- `docs`: diseño y hoja de ruta.
+## Diseño
+Minimalismo monocromático, figuras sin rostro, sin puntuación moral ni mensajes que juzguen las decisiones. Los personajes tienen movimiento y estados propios. Los finales describen consecuencias, no califican al jugador.
 
-## Dirección visual
-Minimalismo monocromático: fondo claro, figuras oscuras dibujadas a mano, sin rostros ni interfaz invasiva. Los recursos originales se incorporarán en `assets/`; no se reutilizan recursos del juego de referencia.
+## Próximos módulos
+1. Escenas conectadas y progresión de 10–20 minutos.
+2. Memoria individual y relaciones entre personajes más profundas.
+3. Animación 2D dibujada a mano y diseño sonoro original.
+4. Pruebas en Android y posterior migración a Godot.
 
-## Próximas etapas
-1. Probar controles y rendimiento en Android.
-2. Mejorar movimiento, animaciones y autonomía.
-3. Incorporar escenas y consecuencias persistentes.
-4. Diseñar finales variables sin etiquetar caminos como buenos o malos.
-5. Evaluar migración a Godot.
-
-## Tecnología
-HTML, CSS y JavaScript modular (ES modules).
+No se utilizan assets del videojuego de referencia.
